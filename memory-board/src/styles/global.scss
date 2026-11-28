@@ -1,10 +1,4 @@
-@use 'tokens' as *;
-@use 'mixins' as *;
-
-// ---------- Theme ----------
 :root {
-  color-scheme: light;
-
   --color-bg: #f6f4f1;
   --color-surface: #ffffff;
   --color-surface-muted: #efebe6;
@@ -13,31 +7,18 @@
   --color-text-muted: #6b645b;
   --color-primary: #3b5bdb;
   --color-primary-hover: #2f4ac0;
-  --color-on-primary: #ffffff;
-  --color-focus: #4c6ef5;
   --color-danger: #c92a2a;
-  --color-success: #2b8a3e;
 
-  // Post states
   --color-plan: #1c7ed6;
-  --color-plan-soft: #e7f2fd;
   --color-memory: #ae6a12;
-  --color-memory-soft: #fbf0e0;
 
-  --shadow-sm: 0 1px 2px rgb(0 0 0 / 6%), 0 1px 3px rgb(0 0 0 / 8%);
-  --shadow-md: 0 4px 12px rgb(0 0 0 / 10%);
-
-  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --shadow: 0 4px 12px rgb(0 0 0 / 10%);
 }
 
-// ---------- Reset ----------
 *,
 *::before,
 *::after {
   box-sizing: border-box;
-}
-
-* {
   margin: 0;
 }
 
@@ -47,83 +28,31 @@ body,
   height: 100%;
 }
 
-html {
-  // Guarantees no horizontal scrollbar on any viewport width.
-  overflow-x: clip;
-  -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;
-}
-
 body {
-  overflow-x: clip;
+  overflow-x: hidden;
   background: var(--color-bg);
   color: var(--color-text);
-  font-family: var(--font-sans);
-  font-size: 16px;
+  font-family: system-ui, 'Segoe UI', Roboto, Arial, sans-serif;
   line-height: 1.5;
-  -webkit-font-smoothing: antialiased;
 }
 
 img,
-picture,
-video,
-canvas,
-svg {
+video {
   display: block;
   max-width: 100%;
 }
 
-input,
 button,
+input,
 textarea,
 select {
   font: inherit;
-  color: inherit;
 }
 
 button {
   cursor: pointer;
 }
 
-button:disabled {
-  cursor: not-allowed;
-}
-
-p,
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  overflow-wrap: break-word;
-}
-
-h1,
-h2,
-h3 {
-  line-height: 1.2;
-}
-
 a {
   color: var(--color-primary);
-}
-
-:focus-visible {
-  @include focus-ring;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    scroll-behavior: auto !important;
-    transition-duration: 0.01ms !important;
-  }
-}
-
-.visually-hidden {
-  @include visually-hidden;
 }

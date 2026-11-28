@@ -1,0 +1,19 @@
+.root {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #1b1f3b;
+}
+
+.video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 20% 55%;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgb(0 0 0 / 40%);
+}

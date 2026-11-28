@@ -1,0 +1,131 @@
+@use 'tokens' as *;
+@use 'mixins' as *;
+
+.link {
+  padding: $space-2 $space-1;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+
+  &:hover {
+    color: #ffe8a3;
+  }
+}
+
+.active {
+  border-bottom: 2px solid currentcolor;
+}
+
+.submenu {
+  display: none;
+  padding: $space-2 0;
+  list-style: none;
+}
+
+.submenuOpen {
+  display: block;
+}
+
+.sublink {
+  display: block;
+  padding: $space-2 $space-4;
+  color: var(--color-text);
+  text-decoration: none;
+
+  &:hover {
+    background: var(--color-surface-muted);
+  }
+}
+
+.subActive {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.burger {
+  display: none;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: 1.5rem;
+}
+
+@include up($bp-md) {
+  .list {
+    display: flex;
+    gap: $space-5;
+    padding: 0;
+    list-style: none;
+  }
+
+  .item {
+    position: relative;
+  }
+
+  .item + .item {
+    padding-left: $space-5;
+    border-left: 1px solid rgb(255 255 255 / 50%);
+  }
+
+  .submenu {
+    position: absolute;
+    top: 100%;
+    left: $space-5;
+    min-width: 200px;
+    border-radius: $radius-md;
+    background: var(--color-surface);
+    box-shadow: var(--shadow);
+  }
+
+  .item:hover .submenu {
+    display: block;
+  }
+}
+
+@include down($bp-md) {
+  .burger {
+    display: block;
+  }
+
+  .list {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    display: none;
+    padding: $space-2 0;
+    background: var(--color-surface);
+    box-shadow: var(--shadow);
+    color: var(--color-text);
+    list-style: none;
+  }
+
+  .listOpen {
+    display: block;
+  }
+
+  .link {
+    display: block;
+    width: 100%;
+    padding: $space-3 $space-5;
+    text-align: left;
+
+    &:hover {
+      color: var(--color-primary);
+    }
+  }
+
+  .active {
+    border-bottom: 0;
+    color: var(--color-primary);
+  }
+
+  .sublink {
+    padding-left: $space-7;
+  }
+}

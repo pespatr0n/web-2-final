@@ -1,0 +1,55 @@
+@use 'tokens' as *;
+@use 'mixins' as *;
+
+.header {
+  position: relative;
+  z-index: $z-header;
+  flex: none;
+  height: 220px;
+  color: #fff;
+
+  @include down($bp-md) {
+    height: 160px;
+  }
+}
+
+.large {
+  height: 45vh;
+
+  @include down($bp-md) {
+    height: 35vh;
+  }
+}
+
+.bar {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: $content-max-width;
+  height: $header-height;
+  margin: 0 auto;
+  padding: 0 $space-5;
+}
+
+.brand {
+  color: inherit;
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.tagline {
+  position: absolute;
+  right: $space-5;
+  bottom: $space-6;
+  left: $space-5;
+  font-size: 2rem;
+  font-weight: 600;
+  text-align: center;
+
+  @include down($bp-md) {
+    font-size: 1.25rem;
+  }
+}

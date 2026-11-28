@@ -1,0 +1,25 @@
+import { useEffect, useRef } from 'react'
+import { Outlet, useLocation, useMatches } from 'react-router'
+import Header from './Header.jsx'
+import styles from './AppShell.module.scss'
+
+export default function AppShell() {
+  const matches = useMatches()
+  const { pathname } = useLocation()
+  const contentRef = useRef(null)
+
+  const isLargeHeader = matches.some((match) => match.handle?.hero === 'large')
+
+  useEffect(() => {
+    contentRef.current.scrollTo(0, 0)
+  }, [pathname])
+
+  return (
+    <div className={styles.shell}>
+      <Header size={isLargeHeader ? 'large' : 'compact'} />
+      <main ref={contentRef} className={styles.content}>
+        <Outlet />
+      </main>
+    </div>
+  )
+}
