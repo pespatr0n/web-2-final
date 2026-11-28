@@ -16,8 +16,14 @@ export const router = createBrowserRouter([
         children: [
           { index: true, lazy: page(() => import('@/pages/HomePage.jsx')), handle: { hero: 'large' } },
           { path: 'board', lazy: placeholder, handle: { title: 'Хронологія' } },
-          { path: 'posts', lazy: placeholder, handle: { title: 'Усі пости' } },
-          { path: 'posts/new', lazy: placeholder, handle: { title: 'Новий пост' } },
+          {
+            path: 'posts',
+            handle: { title: 'Усі пости' },
+            children: [
+              { index: true, lazy: placeholder },
+              { path: 'new', lazy: placeholder, handle: { title: 'Новий пост' } },
+            ],
+          },
           { path: 'gallery', lazy: placeholder, handle: { title: 'Галерея' } },
           { path: 'about', lazy: placeholder, handle: { title: 'Про проєкт' } },
           { path: 'contacts', lazy: placeholder, handle: { title: 'Контакти' } },
