@@ -48,6 +48,10 @@ export default function LoginPage() {
           <input name="password" type="password" required />
         </label>
 
+        <Link to="/reset-password" className={styles.forgot}>
+          Забули пароль?
+        </Link>
+
         {error && <p className={styles.error}>{error}</p>}
 
         <button type="submit" className={styles.primary} disabled={busy}>

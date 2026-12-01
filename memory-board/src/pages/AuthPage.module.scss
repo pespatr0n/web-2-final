@@ -65,3 +65,14 @@
     background: var(--color-surface-muted);
   }
 }
+
+.success {
+  padding: $space-3;
+  border-radius: $radius-sm;
+  background: var(--color-surface-muted);
+}
+
+.forgot {
+  justify-self: end;
+  font-size: 0.875rem;
+}

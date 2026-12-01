@@ -37,6 +37,11 @@ export const router = createBrowserRouter([
             lazy: page(() => import('@/pages/RegisterPage.jsx')),
             handle: { title: 'Реєстрація' },
           },
+          {
+            path: 'reset-password',
+            lazy: page(() => import('@/pages/ResetPasswordPage.jsx')),
+            handle: { title: 'Відновлення пароля' },
+          },
           { path: 'about', lazy: placeholder, handle: { title: 'Про проєкт' } },
           { path: 'contacts', lazy: placeholder, handle: { title: 'Контакти' } },
           {

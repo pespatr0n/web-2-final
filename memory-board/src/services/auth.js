@@ -1,6 +1,7 @@
 import {
   createUserWithEmailAndPassword,
   GoogleAuthProvider,
+  sendPasswordResetEmail,
   signInWithEmailAndPassword,
   signInWithPopup,
   signOut,
@@ -19,6 +20,10 @@ export function login(email, password) {
 
 export function loginWithGoogle() {
   return signInWithPopup(auth, new GoogleAuthProvider())
+}
+
+export function resetPassword(email) {
+  return sendPasswordResetEmail(auth, email)
 }
 
 export function logout() {
