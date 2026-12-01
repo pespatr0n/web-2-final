@@ -1,4 +1,5 @@
 import { createBrowserRouter } from 'react-router'
+import RequireAuth from '@/auth/RequireAuth.jsx'
 import AppShell from '@/components/layout/AppShell.jsx'
 import RouteError from './RouteError.jsx'
 
@@ -15,16 +16,27 @@ export const router = createBrowserRouter([
         errorElement: <RouteError />,
         children: [
           { index: true, lazy: page(() => import('@/pages/HomePage.jsx')), handle: { hero: 'large' } },
-          { path: 'board', lazy: placeholder, handle: { title: 'Хронологія' } },
           {
-            path: 'posts',
-            handle: { title: 'Усі пости' },
+            Component: RequireAuth,
             children: [
-              { index: true, lazy: placeholder },
-              { path: 'new', lazy: placeholder, handle: { title: 'Новий пост' } },
+              { path: 'board', lazy: placeholder, handle: { title: 'Хронологія' } },
+              {
+                path: 'posts',
+                handle: { title: 'Усі пости' },
+                children: [
+                  { index: true, lazy: placeholder },
+                  { path: 'new', lazy: placeholder, handle: { title: 'Новий пост' } },
+                ],
+              },
+              { path: 'gallery', lazy: placeholder, handle: { title: 'Галерея' } },
             ],
           },
-          { path: 'gallery', lazy: placeholder, handle: { title: 'Галерея' } },
+          { path: 'login', lazy: page(() => import('@/pages/LoginPage.jsx')), handle: { title: 'Вхід' } },
+          {
+            path: 'register',
+            lazy: page(() => import('@/pages/RegisterPage.jsx')),
+            handle: { title: 'Реєстрація' },
+          },
           { path: 'about', lazy: placeholder, handle: { title: 'Про проєкт' } },
           { path: 'contacts', lazy: placeholder, handle: { title: 'Контакти' } },
           {

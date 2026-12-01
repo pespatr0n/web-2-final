@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import { NavLink } from 'react-router'
+import { useOutsideClick } from '@/hooks/useOutsideClick.js'
 import { cx } from '@/utils/cx.js'
 import styles from './MainNav.module.scss'
 
@@ -13,16 +14,7 @@ export default function MainNav({ items }) {
     setOpenSubmenu(null)
   }
 
-  useEffect(() => {
-    function handleClick(event) {
-      if (!navRef.current.contains(event.target)) {
-        setMobileOpen(false)
-        setOpenSubmenu(null)
-      }
-    }
-    document.addEventListener('click', handleClick)
-    return () => document.removeEventListener('click', handleClick)
-  }, [])
+  useOutsideClick(navRef, closeAll)
 
   function toggleSubmenu(id) {
     setOpenSubmenu(openSubmenu === id ? null : id)

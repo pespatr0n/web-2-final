@@ -40,6 +40,17 @@
   text-decoration: none;
 }
 
+.actions {
+  display: flex;
+  align-items: center;
+  gap: $space-5;
+
+  @include down($bp-md) {
+    flex-direction: row-reverse;
+    gap: $space-2;
+  }
+}
+
 .tagline {
   position: absolute;
   right: $space-5;
