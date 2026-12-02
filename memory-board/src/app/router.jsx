@@ -31,7 +31,7 @@ export const router = createBrowserRouter([
                   { path: ':id/edit', lazy: postForm, handle: { title: 'Редагування' } },
                 ],
               },
-              { path: 'gallery', lazy: placeholder, handle: { title: 'Галерея' } },
+              { path: 'gallery', lazy: page(() => import('@/pages/GalleryPage.jsx')), handle: { title: 'Галерея' } },
             ],
           },
           { path: 'login', lazy: page(() => import('@/pages/LoginPage.jsx')), handle: { title: 'Вхід' } },
