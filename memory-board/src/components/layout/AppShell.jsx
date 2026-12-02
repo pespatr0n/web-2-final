@@ -6,14 +6,14 @@ import styles from './AppShell.module.scss'
 
 export default function AppShell() {
   const matches = useMatches()
-  const { pathname } = useLocation()
+  const { pathname, search } = useLocation()
   const contentRef = useRef(null)
 
   const isLargeHeader = matches.some((match) => match.handle?.hero === 'large')
 
   useEffect(() => {
     contentRef.current.scrollTo(0, 0)
-  }, [pathname])
+  }, [pathname, search])
 
   return (
     <div className={styles.shell}>
