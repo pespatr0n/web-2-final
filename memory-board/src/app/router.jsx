@@ -5,6 +5,7 @@ import RouteError from './RouteError.jsx'
 
 const page = (load) => async () => ({ Component: (await load()).default })
 const placeholder = page(() => import('@/pages/PlaceholderPage.jsx'))
+const postForm = page(() => import('@/pages/PostFormPage.jsx'))
 
 export const router = createBrowserRouter([
   {
@@ -24,8 +25,10 @@ export const router = createBrowserRouter([
                 path: 'posts',
                 handle: { title: 'Усі пости' },
                 children: [
-                  { index: true, lazy: placeholder },
-                  { path: 'new', lazy: placeholder, handle: { title: 'Новий пост' } },
+                  { index: true, lazy: page(() => import('@/pages/PostsPage.jsx')) },
+                  { path: 'new', lazy: postForm, handle: { title: 'Новий пост' } },
+                  { path: ':id', lazy: page(() => import('@/pages/PostPage.jsx')), handle: { title: 'Перегляд' } },
+                  { path: ':id/edit', lazy: postForm, handle: { title: 'Редагування' } },
                 ],
               },
               { path: 'gallery', lazy: placeholder, handle: { title: 'Галерея' } },

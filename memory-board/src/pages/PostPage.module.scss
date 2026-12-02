@@ -1,0 +1,32 @@
+@use 'tokens' as *;
+
+.root {
+  display: grid;
+  gap: $space-4;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: $space-5;
+}
+
+.text {
+  white-space: pre-line;
+}
+
+.images {
+  display: grid;
+  gap: $space-4;
+
+  img {
+    width: 100%;
+    border-radius: $radius-md;
+  }
+}
+
+.actions {
+  display: flex;
+  gap: $space-5;
+}
+
+.message {
+  padding: $space-5;
+}

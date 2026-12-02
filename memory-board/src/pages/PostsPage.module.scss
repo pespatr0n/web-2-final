@@ -1,0 +1,40 @@
+@use 'tokens' as *;
+
+.root {
+  max-width: $content-max-width;
+  margin: 0 auto;
+  padding: $space-5;
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-3;
+  margin-bottom: $space-5;
+}
+
+.newButton {
+  padding: $space-2 $space-4;
+  border-radius: $radius-sm;
+  background: var(--color-primary);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+
+  &:hover {
+    background: var(--color-primary-hover);
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: $space-5;
+}
+
+.error {
+  margin-bottom: $space-4;
+  color: var(--color-danger);
+}

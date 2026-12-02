@@ -1,0 +1,59 @@
+@use 'tokens' as *;
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-2;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  position: relative;
+
+  img {
+    width: 96px;
+    height: 96px;
+    border-radius: $radius-sm;
+    object-fit: cover;
+  }
+}
+
+.remove {
+  position: absolute;
+  top: $space-1;
+  right: $space-1;
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 60%);
+  color: #fff;
+  font-size: 0.75rem;
+}
+
+.add {
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+  border: 2px dashed var(--color-border);
+  border-radius: $radius-sm;
+  color: var(--color-text-muted);
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+  }
+}
+
+.hint {
+  margin-top: $space-2;
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
+
+.error {
+  color: var(--color-danger);
+}

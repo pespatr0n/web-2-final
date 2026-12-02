@@ -1,0 +1,24 @@
+@use 'tokens' as *;
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
+
+.badge {
+  padding: 2px $space-2;
+  border-radius: $radius-sm;
+  color: #fff;
+  font-weight: 600;
+}
+
+.plan {
+  background: var(--color-plan);
+}
+
+.memory {
+  background: var(--color-memory);
+}
