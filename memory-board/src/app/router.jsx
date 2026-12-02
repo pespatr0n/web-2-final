@@ -46,7 +46,11 @@ export const router = createBrowserRouter([
             handle: { title: 'Відновлення пароля' },
           },
           { path: 'about', lazy: placeholder, handle: { title: 'Про проєкт' } },
-          { path: 'contacts', lazy: placeholder, handle: { title: 'Контакти' } },
+          {
+            path: 'contacts',
+            lazy: page(() => import('@/pages/ContactsPage.jsx')),
+            handle: { title: 'Контакти' },
+          },
           {
             path: '*',
             loader: () => {

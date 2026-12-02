@@ -1,0 +1,45 @@
+@use 'tokens' as *;
+@use 'mixins' as *;
+
+.root {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  align-items: start;
+  gap: $space-7;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: $space-7 $space-5;
+
+  @include down($bp-md) {
+    grid-template-columns: 1fr;
+    gap: $space-6;
+    padding: $space-6 $space-4;
+  }
+}
+
+.info {
+  display: grid;
+  gap: $space-4;
+
+  p {
+    color: var(--color-text-muted);
+  }
+}
+
+.links {
+  display: grid;
+  gap: $space-2;
+  padding: 0;
+  list-style: none;
+}
+
+.map {
+  z-index: 0;
+  height: 400px;
+  border-radius: $radius-md;
+  box-shadow: var(--shadow);
+
+  @include down($bp-md) {
+    height: 300px;
+  }
+}
