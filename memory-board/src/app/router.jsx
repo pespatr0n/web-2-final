@@ -4,7 +4,6 @@ import AppShell from '@/components/layout/AppShell.jsx'
 import RouteError from './RouteError.jsx'
 
 const page = (load) => async () => ({ Component: (await load()).default })
-const placeholder = page(() => import('@/pages/PlaceholderPage.jsx'))
 const postForm = page(() => import('@/pages/PostFormPage.jsx'))
 
 export const router = createBrowserRouter([
@@ -45,7 +44,7 @@ export const router = createBrowserRouter([
             lazy: page(() => import('@/pages/ResetPasswordPage.jsx')),
             handle: { title: 'Відновлення пароля' },
           },
-          { path: 'about', lazy: placeholder, handle: { title: 'Про проєкт' } },
+          { path: 'about', lazy: page(() => import('@/pages/AboutPage.jsx')), handle: { title: 'Про проєкт' } },
           {
             path: 'contacts',
             lazy: page(() => import('@/pages/ContactsPage.jsx')),
