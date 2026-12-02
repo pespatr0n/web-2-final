@@ -1,0 +1,53 @@
+@use 'tokens' as *;
+
+.root {
+  display: grid;
+  gap: $space-2;
+}
+
+.years,
+.months {
+  padding: 0;
+  list-style: none;
+}
+
+.months {
+  padding-left: $space-4;
+}
+
+.today,
+.year,
+.month {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding: $space-2 $space-3;
+  border: 0;
+  border-radius: $radius-sm;
+  background: none;
+  color: inherit;
+  text-align: left;
+
+  &:hover {
+    background: var(--color-surface-muted);
+  }
+}
+
+.today {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.year {
+  justify-content: flex-start;
+  font-weight: 600;
+}
+
+.month span:first-child::first-letter {
+  text-transform: uppercase;
+}
+
+.count {
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}

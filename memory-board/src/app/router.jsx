@@ -20,7 +20,7 @@ export const router = createBrowserRouter([
           {
             Component: RequireAuth,
             children: [
-              { path: 'board', lazy: placeholder, handle: { title: 'Хронологія' } },
+              { path: 'board', lazy: page(() => import('@/pages/BoardPage.jsx')), handle: { title: 'Хронологія' } },
               {
                 path: 'posts',
                 handle: { title: 'Усі пости' },

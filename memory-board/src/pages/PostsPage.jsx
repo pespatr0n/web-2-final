@@ -1,20 +1,13 @@
-import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { useAuth } from '@/auth/AuthContext.js'
 import PostCard from '@/components/posts/PostCard.jsx'
-import { deletePost, getPosts } from '@/services/posts.js'
+import { usePosts } from '@/hooks/usePosts.js'
+import { deletePost } from '@/services/posts.js'
 import styles from './PostsPage.module.scss'
 
 export default function PostsPage() {
   const { user } = useAuth()
-  const [posts, setPosts] = useState(null)
-  const [error, setError] = useState('')
-
-  useEffect(() => {
-    getPosts(user.uid)
-      .then(setPosts)
-      .catch(() => setError('Не вдалося завантажити пости.'))
-  }, [user.uid])
+  const { posts, setPosts, error, setError } = usePosts()
 
   async function handleDelete(post) {
     if (!window.confirm(`Видалити пост «${post.title}»?`)) return

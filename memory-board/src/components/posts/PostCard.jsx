@@ -24,9 +24,11 @@ export default function PostCard({ post, onDelete }) {
 
         <div className={styles.actions}>
           <Link to={`/posts/${post.id}/edit`}>Редагувати</Link>
-          <button type="button" className={styles.delete} onClick={() => onDelete(post)}>
-            Видалити
-          </button>
+          {onDelete && (
+            <button type="button" className={styles.delete} onClick={() => onDelete(post)}>
+              Видалити
+            </button>
+          )}
         </div>
       </div>
     </article>
